@@ -408,7 +408,16 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   z-index: 0;
+}
+
+.hero__bg--top {
+  object-position: center top;
+}
+
+.hero__bg--left {
+  object-position: center 35%;
 }
 
 .hero__content {
@@ -1041,7 +1050,7 @@ a:hover {
   color: rgba(248, 247, 244, 0.55);
 }
 
-/* ---------- Placeholder media ---------- */
+/* ---------- Media / galería de obras ---------- */
 .media-placeholder {
   background: var(--color-steel);
   color: rgba(248, 247, 244, 0.55);
@@ -1061,6 +1070,71 @@ a:hover {
 .gallery {
   display: grid;
   gap: var(--space-sm);
+}
+
+.gallery figure {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-steel);
+  border: 1px solid var(--color-border);
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.gallery figcaption {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  background: var(--color-white);
+}
+
+.photo-band {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.photo-band figure {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-steel);
+  box-shadow: var(--shadow-sm);
+}
+
+.photo-band img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-band figcaption {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+@media (min-width: 640px) {
+  .photo-band {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .photo-band {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ---------- CTA band ---------- */
