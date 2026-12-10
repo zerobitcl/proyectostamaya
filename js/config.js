@@ -20,13 +20,13 @@ window.TAMAYA_CONFIG = {
 
   /* Mapa liviano: el iframe solo se crea al hacer click (ver initMaps en main.js) */
   map: {
-    embedUrl: "https://www.google.com/maps?q=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile&z=9&output=embed",
-    linkUrl: "https://www.google.com/maps/search/?api=1&query=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile"
+    embedUrl: "https://www.google.com/maps?q=Tamaya+386%2C+Ovalle%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile&z=9&output=embed",
+    linkUrl: "https://www.google.com/maps/search/?api=1&query=Tamaya+386%2C+Ovalle%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile"
   },
 
   address: {
-    street: "La Serena, Región de Coquimbo",
-    locality: "La Serena",
+    street: "Tamaya 386, Of. 4",
+    locality: "Ovalle",
     region: "Coquimbo",
     country: "CL"
   },

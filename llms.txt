@@ -26,12 +26,12 @@ Información verificable de la empresa. Los valores son referenciales, en pesos 
 
 ## Cobertura
 
-Base en La Serena. Atendemos las provincias de Elqui, Limarí y Choapa: La Serena, Coquimbo, Ovalle, Vicuña, Illapel, Salamanca, Los Vilos, Andacollo, Paiguano, Río Hurtado, Monte Patria, Combarbalá, Punitaqui y Canela.
+Base en Ovalle. Atendemos las provincias de Elqui, Limarí y Choapa: La Serena, Coquimbo, Ovalle, Vicuña, Illapel, Salamanca, Los Vilos, Andacollo, Paiguano, Río Hurtado, Monte Patria, Combarbalá, Punitaqui y Canela.
 
 ## Contacto (NAP)
 
 - Nombre: Proyectos Tamaya — Ingeniería y Construcción Tamaya
-- Localidad: La Serena, Región de Coquimbo, Chile
+- Dirección: Tamaya 386, Of. 4, Ovalle, Región de Coquimbo, Chile
 - Teléfono y WhatsApp: +56 9 8570 4352
 - Correo: contacto@proyectostamaya.cl
 - Sitio: https://proyectostamaya.cl/
