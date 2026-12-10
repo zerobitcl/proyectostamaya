@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Resumen del sitio para modelos de lenguaje (GEO)
+# https://proyectostamaya.cl/llms.txt
+
 Sitemap: https://proyectostamaya.cl/sitemap.xml

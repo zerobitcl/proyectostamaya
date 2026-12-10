@@ -17,6 +17,70 @@
     return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
   }
 
+  /* ---------- Tracking (GA4/GTM listo; no falla si no hay dataLayer) ---------- */
+  /* Se empuja al dataLayer sin cargar ningún script de terceros: el tag manager decide qué hacer con el evento */
+  function track(eventName, params) {
+    try {
+      var payload = {
+        event: eventName,
+        page_path: location.pathname,
+        service: document.body.getAttribute("data-service") || ""
+      };
+      for (var k in params) {
+        if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k];
+      }
+      (window.dataLayer = window.dataLayer || []).push(payload);
+    } catch (err) {
+      /* El tracking nunca debe romper la UX */
+    }
+  }
+
+  var TRACK_EVENTS = {
+    call: "click_call",
+    whatsapp: "click_whatsapp",
+    estimator_whatsapp: "click_whatsapp",
+    map_load: "load_map"
+  };
+
+  function initTracking() {
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest ? e.target.closest("[data-track]") : null;
+      if (!el) return;
+      var type = el.getAttribute("data-track");
+      var eventName = TRACK_EVENTS[type];
+      /* form_submit se mide en el submit validado, no en cada click dentro del form */
+      if (!eventName) return;
+      track(eventName, { cta_id: el.id || "", cta_type: type });
+    });
+  }
+
+  /* ---------- Teléfono: href desde config (el texto lo puede reemplazar un DNI) ---------- */
+  function initTelLinks() {
+    if (!cfg.phone) return;
+    qsa("a[data-tel]").forEach(function (el) {
+      el.setAttribute("href", "tel:" + cfg.phone);
+    });
+  }
+
+  /* ---------- Mapa Google bajo demanda (0 requests de terceros hasta el click) ---------- */
+  function initMaps() {
+    qsa("[data-map]").forEach(function (box) {
+      var btn = qs("[data-map-load]", box);
+      if (!btn || !cfg.map || !cfg.map.embedUrl) return;
+      btn.addEventListener("click", function () {
+        var frame = document.createElement("iframe");
+        frame.src = cfg.map.embedUrl;
+        frame.title = "Mapa de cobertura de Proyectos Tamaya en la Región de Coquimbo";
+        frame.loading = "lazy";
+        frame.referrerPolicy = "no-referrer-when-downgrade";
+        frame.setAttribute("allowfullscreen", "");
+        box.appendChild(frame);
+        var poster = qs(".map-embed__poster", box);
+        if (poster) poster.hidden = true;
+      });
+    });
+  }
+
   /* ---------- Menú móvil ---------- */
   function initNav() {
     var toggle = qs("[data-nav-toggle]");
@@ -133,9 +197,15 @@
     qsa("[data-estimator]").forEach(function (root) {
       var m2Input = qs("[data-est-m2]", root);
       var levelSelect = qs("[data-est-level]", root);
+      var used = false;
       if (m2Input) {
         m2Input.addEventListener("input", function () {
           updateEstimate(root);
+          /* Un solo evento por visita: mide intención sin inflar el dataLayer */
+          if (!used && parseFloat(m2Input.value) > 0) {
+            used = true;
+            track("use_estimator", { level: levelSelect ? levelSelect.value : "" });
+          }
         });
       }
       if (levelSelect) {
@@ -244,6 +314,7 @@
           "Proyecto: " +
           desc.value.trim();
 
+        track("submit_lead_form", { form_id: form.id || "", comuna: comuna.value });
         window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
       });
     });
@@ -292,6 +363,9 @@
     syncPriceLabels();
     initEstimators();
     initWhatsAppLinks();
+    initTelLinks();
+    initMaps();
+    initTracking();
     initForms();
     setYear();
   });

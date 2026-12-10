@@ -11,10 +11,18 @@ window.TAMAYA_CONFIG = {
   },
 
   /* Número WhatsApp en formato internacional sin + ni espacios */
-  whatsapp: "56912345678",
+  whatsapp: "56985704352",
 
   email: "contacto@proyectostamaya.cl",
-  phoneDisplay: "+56 9 1234 5678",
+  /* Teléfono de llamadas en formato E.164 (con +). Si usas DNI, el script externo reemplaza el texto de .dni-phone */
+  phone: "+56985704352",
+  phoneDisplay: "+56 9 8570 4352",
+
+  /* Mapa liviano: el iframe solo se crea al hacer click (ver initMaps en main.js) */
+  map: {
+    embedUrl: "https://www.google.com/maps?q=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile&z=9&output=embed",
+    linkUrl: "https://www.google.com/maps/search/?api=1&query=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile"
+  },
 
   address: {
     street: "La Serena, Región de Coquimbo",
@@ -50,7 +58,7 @@ window.TAMAYA_CONFIG = {
       from: 250000,
       to: 350000,
       unit: "CLP/m²",
-      summary: "Estructura (Metalcon / albañilería / madera impregnada), radier base y techumbre funcional."
+      summary: "Estructura (Vulcometal / albañilería / madera impregnada), radier base y techumbre funcional."
     },
     estandar: {
       id: "estandar",
@@ -72,52 +80,52 @@ window.TAMAYA_CONFIG = {
 
   services: [
     {
-      slug: "construccion-casas-cuarta-region",
+      slug: "construccion-casas", path: "/servicios/construccion-casas/",
       name: "Construcción de casas",
       short: "Casas desde cero"
     },
     {
-      slug: "ampliaciones-casas-cuarta-region",
+      slug: "ampliaciones", path: "/servicios/ampliaciones/",
       name: "Ampliaciones de casas",
       short: "Ampliaciones"
     },
     {
-      slug: "remodelacion-casas-cuarta-region",
+      slug: "remodelacion-casas", path: "/servicios/remodelacion-casas/",
       name: "Remodelación de casas",
       short: "Remodelaciones"
     },
     {
-      slug: "construccion-reparacion-piscinas-cuarta-region",
+      slug: "piscinas", path: "/servicios/piscinas/",
       name: "Piscinas",
       short: "Piscinas"
     },
     {
-      slug: "construccion-quinchos-cuarta-region",
+      slug: "quinchos", path: "/servicios/quinchos/",
       name: "Quinchos",
       short: "Quinchos"
     },
     {
-      slug: "instalacion-reparacion-techumbres-cuarta-region",
+      slug: "techumbres", path: "/servicios/techumbres/",
       name: "Techumbres",
       short: "Techumbres"
     },
     {
-      slug: "remodelacion-banos-cocinas-cuarta-region",
+      slug: "banos-cocinas", path: "/servicios/banos-cocinas/",
       name: "Baños y cocinas",
       short: "Baños y cocinas"
     },
     {
-      slug: "radieres-cierres-perimetrales-cuarta-region",
+      slug: "radieres-cierres", path: "/servicios/radieres-cierres/",
       name: "Radieres y cierres",
       short: "Radieres y cierres"
     },
     {
-      slug: "cobertizos-pergolas-cuarta-region",
+      slug: "cobertizos-pergolas", path: "/servicios/cobertizos-pergolas/",
       name: "Cobertizos y pérgolas",
       short: "Cobertizos"
     },
     {
-      slug: "reparaciones-obras-menores-cuarta-region",
+      slug: "reparaciones", path: "/servicios/reparaciones/",
       name: "Reparaciones y obras menores",
       short: "Obras menores"
     }

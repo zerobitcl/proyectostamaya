@@ -197,8 +197,11 @@ a:hover {
 
 .brand__mark {
   flex-shrink: 0;
-  width: 42px;
-  height: 42px;
+  /* Isotipo raster con fondo arena: se presenta como "chip" sobre el header grafito */
+  width: auto;
+  height: 34px;
+  border-radius: 3px;
+  background: var(--color-sand);
 }
 
 .brand__text {
@@ -1274,6 +1277,237 @@ a:hover {
   .site-nav__list a {
     font-size: 0.84rem;
     padding: 0.45rem 0.65rem;
+  }
+}
+
+/* ---------- Bloque 4: preguntas locales (H2 pregunta + respuesta directa) ---------- */
+.qa-list {
+  max-width: 48rem;
+}
+
+.qa {
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.qa h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3.4vw, 1.45rem);
+  line-height: 1.25;
+  margin: 0 0 var(--space-xs);
+  color: var(--color-graphite);
+}
+
+.qa p {
+  margin: 0 0 var(--space-xs);
+}
+
+/* El detalle local sigue en el DOM (indexable) pero no alarga el scroll móvil */
+.qa__more summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--color-terracotta-dark);
+}
+
+.qa__more p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Foto de materiales ---------- */
+.materials-figure {
+  margin: 0 0 var(--space-md);
+  max-width: 22rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+}
+
+.materials-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.materials-figure figcaption {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Cobertura + mapa Google con carga diferida (facade) ---------- */
+.coverage-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.section > .container + .container {
+  margin-top: var(--space-lg);
+}
+
+.map-embed {
+  position: relative;
+  min-height: 300px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(248, 247, 244, 0.18);
+  background-color: var(--color-graphite);
+  /* Cuadrícula tipo plano: evita pedir imagen/terceros hasta que el usuario lo pida */
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(248, 247, 244, 0.07) 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(248, 247, 244, 0.07) 31px 32px);
+}
+
+.map-embed__poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  text-align: center;
+  color: var(--color-sand);
+}
+
+/* El logo raster es más ancho que el SVG anterior: se compensa para que el menú no salte a 2 filas */
+.brand {
+  flex-shrink: 0;
+}
+
+.brand__name {
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) and (max-width: 1399px) {
+  .brand__mark {
+    height: 30px;
+  }
+
+  .brand__tag {
+    display: none;
+  }
+
+  .site-nav__list a {
+    padding: 0.45rem 0.4rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* Sobre fondo acero el texto sand sobre tarjeta blanca era ilegible */
+.section--steel .coverage-list li {
+  background: rgba(248, 247, 244, 0.08);
+  border-color: rgba(248, 247, 244, 0.2);
+  color: var(--color-sand);
+}
+
+.section--steel .coverage-list strong {
+  color: #f0b090;
+}
+
+.map-embed__poster[hidden] {
+  display: none;
+}
+
+.map-embed__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-white);
+}
+
+.map-embed__text {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.92rem;
+  color: rgba(248, 247, 244, 0.8);
+}
+
+.map-embed__link {
+  color: var(--color-sand);
+  font-size: 0.88rem;
+  text-decoration: underline;
+  padding: 0.6rem;
+}
+
+.map-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Barra CTA móvil (Llamar + WhatsApp siempre visibles) ---------- */
+.mobile-cta-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(248, 247, 244, 0.25);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.mobile-cta-bar__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--color-white);
+}
+
+.mobile-cta-bar__btn--call {
+  background: var(--color-steel);
+}
+
+.mobile-cta-bar__btn--wa {
+  background: var(--color-terracotta-dark);
+}
+
+/* Reserva el alto de la barra para no tapar footer ni formularios */
+body {
+  padding-bottom: calc(3.25rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 899px) {
+  /* La barra inferior ya ofrece WhatsApp: liberamos ancho del header para el logo */
+  .site-header .header-cta {
+    display: none;
+  }
+
+  .hero__content {
+    padding-block: var(--space-xl) var(--space-lg);
+  }
+}
+
+@media (min-width: 900px) {
+  .mobile-cta-bar {
+    display: none;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
+  .coverage-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .coverage-grid .coverage-list {
+    grid-template-columns: 1fr;
+    align-content: start;
   }
 }
 
