@@ -215,18 +215,29 @@
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
         <span class="nav-toggle__bars" aria-hidden="true"></span>
       </button>
-      <nav class="site-nav" id="menu-principal" data-nav-panel aria-label="Servicios">
+      <nav class="site-nav" id="menu-principal" data-nav-panel aria-label="Principal">
         <ul class="site-nav__list">
-          <li><a href="/servicios/construccion-casas/">Casas</a></li>
-          <li><a href="/servicios/ampliaciones/">Ampliaciones</a></li>
-          <li><a href="/servicios/remodelacion-casas/">Remodelación</a></li>
-          <li><a href="/servicios/piscinas/">Piscinas</a></li>
-          <li><a href="/servicios/quinchos/">Quinchos</a></li>
-          <li><a href="/servicios/techumbres/">Techumbres</a></li>
-          <li><a href="/servicios/banos-cocinas/">Baños y cocinas</a></li>
-          <li><a href="/servicios/radieres-cierres/">Radieres</a></li>
-          <li><a href="/servicios/cobertizos-pergolas/">Cobertizos</a></li>
-          <li><a href="/servicios/reparaciones/">Reparaciones</a></li>
+          <li class="nav-dropdown" data-dropdown>
+            <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="menu-servicios" data-dropdown-toggle>Servicios <svg class="nav-dropdown__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-dropdown__panel" id="menu-servicios">
+              <ul class="nav-dropdown__grid">
+              <li><a href="/servicios/construccion-casas/">Construcción de casas</a></li>
+              <li><a href="/servicios/ampliaciones/">Ampliaciones de casas</a></li>
+              <li><a href="/servicios/remodelacion-casas/">Remodelación de casas</a></li>
+              <li><a href="/servicios/piscinas/">Piscinas</a></li>
+              <li><a href="/servicios/quinchos/">Quinchos</a></li>
+              <li><a href="/servicios/techumbres/">Techumbres</a></li>
+              <li><a href="/servicios/banos-cocinas/">Baños y cocinas</a></li>
+              <li><a href="/servicios/radieres-cierres/">Radieres y cierres</a></li>
+              <li><a href="/servicios/cobertizos-pergolas/">Cobertizos y pérgolas</a></li>
+              <li><a href="/servicios/reparaciones/">Reparaciones y obras menores</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="#comparador">Precios m²</a></li>
+          <li><a href="#cobertura">Cobertura</a></li>
+          <li><a href="#obras">Obras</a></li>
+          <li><a href="#preguntas">FAQ</a></li>
         </ul>
       </nav>
       <a class="btn btn--primary header-cta" id="cta-wa-header" data-track="whatsapp" href="https://wa.me/56985704352" data-whatsapp="Hola, quiero cotizar un proyecto con Ingeniería y Construcción Tamaya en la IV Región.">WhatsApp</a>
@@ -244,9 +255,9 @@
             <p class="hero__lead">Proyectos Tamaya ejecuta obras desde cero, ampliaciones, remodelaciones y reparaciones para particulares en La Serena, Coquimbo, Ovalle y toda la Región de Coquimbo. Presupuesto claro, supervisión de ingeniería y obra adaptada a salinidad costera y norma sísmica.</p>
             <p class="hero__meta">Piso referencial desde <strong>$250.000 CLP/m²</strong> · Última actualización: Diciembre 2026</p>
             <div class="btn-group">
-              <a class="btn btn--primary" id="cta-wa-hero" data-track="whatsapp" href="https://wa.me/56985704352" data-whatsapp="Hola, quiero cotizar con Ingeniería y Construcción Tamaya. ¿Pueden agendar visita técnica en la IV Región?">Cotizar por WhatsApp</a>
+              <a class="btn btn--primary btn--lg" id="cta-wa-hero" data-track="whatsapp" href="https://wa.me/56985704352" data-whatsapp="Hola, quiero cotizar con Ingeniería y Construcción Tamaya. ¿Pueden agendar visita técnica en la IV Región?">Cotizar por WhatsApp</a>
               <a class="btn btn--ghost dni-phone" id="cta-call-hero" data-track="call" data-tel href="tel:+56985704352">Llamar ahora</a>
-              <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+              <a class="btn btn--link" href="#servicios">Ver servicios</a>
             </div>
           </div>
           <div class="hero-form">
@@ -268,7 +279,7 @@
                 <textarea id="desc-hub" name="descripcion" required maxlength="500" placeholder="Ej.: ampliar living 20 m² en Peñuelas"></textarea>
               </div>
               <p class="form-error" data-form-error hidden></p>
-              <button class="btn btn--primary btn--block" type="submit">Enviar por WhatsApp</button>
+              <button class="btn btn--dark btn--block" type="submit">Enviar por WhatsApp</button>
             </form>
           </div>
         </div>
@@ -277,7 +288,7 @@
 
     <div class="container">
       <aside class="tldr" aria-label="Resumen">
-        <p class="tldr__label">TL;DR</p>
+        <p class="tldr__label">Resumen rápido</p>
         <p>Ingeniería y Construcción Tamaya (Proyectos Tamaya) construye, amplía, remodela y repara viviendas de particulares en la Región de Coquimbo — provincias de Elqui, Limarí y Choapa — con obra referencial desde $250.000 CLP/m², supervisión técnica y cotización tras visita en terreno.</p>
       </aside>
     </div>
@@ -290,82 +301,82 @@
         <ul class="service-grid service-grid--ten">
           <li>
             <a class="service-card" href="/servicios/construccion-casas/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 22 L24 10 L40 22 V40 H8 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 40 V28 H28 V40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
               <h3>Construcción de casas</h3>
               <p>Viviendas nuevas con estructura sísmica y terminaciones según clima de Coquimbo.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/ampliaciones/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="6" y="14" width="22" height="26" fill="none" stroke="currentColor" stroke-width="2"/><path d="M28 24 H42 V40 H28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M33 32 H37 M35 30 V34" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span>
               <h3>Ampliaciones de casas</h3>
               <p>Dormitorios, living, segundo piso o expansiones integradas a la estructura existente.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/remodelacion-casas/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M10 38 L18 14 H30 L38 38 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 28 H32" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="6" x="2" y="2" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="4" height="6" x="8" y="16" rx="1"/></svg></span>
               <h3>Remodelación de casas</h3>
               <p>Renovación integral o por zonas: distribución, fachada y eficiencia térmica.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/piscinas/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="6" y="16" width="36" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 28 Q16 24 22 28 T34 28" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/></svg></span>
               <h3>Piscinas</h3>
               <p>Construcción y reparación de piscinas residenciales resistentes al clima local.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/quinchos/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 28 L24 12 L40 28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 28 V40 H36 V28" fill="none" stroke="currentColor" stroke-width="2"/><rect x="20" y="30" width="8" height="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg></span>
               <h3>Quinchos</h3>
               <p>Quinchos y áreas de terraza con techumbre adecuada a viento y radiación UV.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/techumbres/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M6 26 L24 10 L42 26" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 26 V40 H36 V26" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h10l5 12H2z"/><path d="M5.2 9.5h13.6"/><path d="M3.6 13.2h16.8"/></svg></span>
               <h3>Techumbres</h3>
               <p>Instalación y reparación de cubiertas Zincalum, teja asfáltica y sistemas aislados.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/banos-cocinas/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22 H40 M20 22 V38" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 4 8 6"/><path d="M17 19v2"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></span>
               <h3>Baños y cocinas</h3>
               <p>Remodelación húmeda con instalaciones sanitarias y terminaciones duraderas.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/radieres-cierres/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M6 36 H42 M10 36 V18 H18 V36 M30 36 V14 H38 V36" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/><path d="M6 8h4"/><path d="M6 18h4"/><path d="m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/><path d="M14 8h4"/><path d="M14 18h4"/><path d="m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/></svg></span>
               <h3>Radieres y cierres</h3>
               <p>Radieres estructurales y cierres perimetrales para sitios en Elqui, Limarí y Choapa.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/cobertizos-pergolas/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M8 20 H40 V40 H8 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20 L24 10 L40 20 M16 20 V40 M32 20 V40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11"/><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z"/><path d="M6 13h12"/><path d="M6 17h12"/></svg></span>
               <h3>Cobertizos y pérgolas</h3>
               <p>Estructuras ligeras para estacionamiento, sombra y acumulación de materiales.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
           <li>
             <a class="service-card" href="/servicios/reparaciones/">
-              <svg class="service-card__icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M14 34 L34 14 M28 12 L36 20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 36 L18 34 L14 30 Z" fill="currentColor"/></svg>
+              <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span>
               <h3>Reparaciones y obras menores</h3>
               <p>Filtraciones, fisuras, reposición de elementos y mantención correctiva.</p>
-              <span class="service-card__link">Ver detalle →</span>
+              <span class="service-card__link">Ver detalle <span aria-hidden="true">→</span></span>
             </a>
           </li>
         </ul>
@@ -416,13 +427,21 @@
           </div>
 
           <div class="tab-panel" style="border-top:1px solid var(--color-border);">
-            <h3>Tabla comparativa de materiales (IV Región)</h3>
-            <p>Lenguaje simple: qué dura más, qué pide más mantención con salinidad y sol, y cómo impacta el presupuesto.</p>
-            <figure class="materials-figure">
-              <img src="/IMG/materiales.webp" width="1024" height="1024" alt="Muestras de materiales de obra: perfil de acero galvanizado, ladrillo, hormigón, pizarra, ventana PVC termopanel y madera impregnada junto a planos" loading="lazy" decoding="async">
-              <figcaption>Materiales que comparamos en cada nivel: acero galvanizado, ladrillo, hormigón, PVC termopanel y madera impregnada.</figcaption>
-            </figure>
-            <div class="materials-table-wrap">
+            <div class="materials-intro">
+              <figure class="materials-figure">
+                <div class="materials-figure__frame">
+                  <img src="/IMG/materiales-sin-logo.webp" width="1024" height="1024" alt="Muestras de materiales de obra: perfil de acero galvanizado, ladrillo, hormigón, pizarra, ventana PVC termopanel y madera impregnada junto a planos" loading="lazy" decoding="async">
+                  <span class="materials-figure__badge">Proyectos Tamaya · IV Región</span>
+                </div>
+                <figcaption>Materiales que comparamos en cada nivel: acero galvanizado, ladrillo, hormigón, PVC termopanel y madera impregnada.</figcaption>
+              </figure>
+              <div>
+                <h3>Tabla comparativa de materiales (IV Región)</h3>
+                <p>Lenguaje simple: qué dura más, qué pide más mantención con salinidad y sol, y cómo impacta el presupuesto.</p>
+              </div>
+            </div>
+            <p class="materials-hint" aria-hidden="true">Desliza horizontalmente para ver la tabla completa →</p>
+            <div class="materials-table-wrap" role="region" aria-label="Tabla comparativa de materiales" tabindex="0">
               <table class="materials-table">
                 <thead>
                   <tr>
@@ -452,7 +471,7 @@
                     <td>Cerámica encaja en nivel estándar. Porcelanato empuja a premium.</td>
                   </tr>
                   <tr>
-                    <td><strong>Termopanel aluminio vs. PVC</strong></td>
+                    <td><strong>Termopanel: Aluminio vs. PVC</strong></td>
                     <td>En costa, PVC o aluminio con buen tratamiento reduce corrosión y filtraciones de aire.</td>
                     <td>Aluminio barato sin tratamiento sufre en salinidad. PVC exige menos retoque.</td>
                     <td>Aluminio estándar es nivel medio. PVC termopanel de calidad se asocia a premium.</td>
@@ -487,7 +506,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="cobertura-title">
+    <section class="section" id="cobertura" aria-labelledby="cobertura-title">
       <div class="container two-col">
         <div class="prose">
           <span class="section__eyebrow">Cobertura hiperlocal</span>
@@ -504,14 +523,13 @@
         </ul>
       </div>
       <div class="container">
-        <div class="map-embed" data-map>
-            <div class="map-embed__poster">
-              <p class="map-embed__title">Zona de cobertura: Región de Coquimbo</p>
-              <p class="map-embed__text">Base en La Serena. Atendemos Elqui, Limarí y Choapa.</p>
-              <button class="btn btn--primary" type="button" id="cta-map-load" data-map-load data-track="map_load">Ver mapa en Google Maps</button>
-              <a class="map-embed__link" href="https://www.google.com/maps/search/?api=1&query=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
-            </div>
-          </div>
+        <figure class="map-card">
+          <iframe src="https://www.google.com/maps?q=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile&amp;ll=-30.35%2C-71.15&amp;z=8&amp;output=embed" title="Mapa de cobertura de Proyectos Tamaya en la Región de Coquimbo: La Serena, Coquimbo y Ovalle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <figcaption class="map-card__bar">
+            <p class="map-card__base"><strong>Base en La Serena</strong> · Cobertura Elqui, Limarí y Choapa</p>
+            <a class="map-card__link" href="https://www.google.com/maps/search/?api=1&amp;query=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -562,14 +580,14 @@
             <p>Recepción conforme, recomendaciones de mantención y cobertura de garantía según contrato.</p>
           </li>
         </ol>
-        <figure style="margin: var(--space-lg) 0 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border);">
-          <img src="/IMG/ingenieria-planos.webp" width="1280" height="1280" alt="Ingenieros de Proyectos Tamaya revisando planos técnicos en obra en la Región de Coquimbo" loading="lazy" decoding="async" style="width:100%; aspect-ratio:21/9; object-fit:cover; display:block;">
-          <figcaption style="padding:0.75rem 1rem; font-size:0.88rem; color:var(--color-muted); background:var(--color-white);">Supervisión de ingeniería en terreno: planos, estructura y ejecución controlada.</figcaption>
+        <figure class="team-figure">
+          <img src="/IMG/ingenieria-planos.webp" width="1280" height="1280" alt="Ingenieros de Proyectos Tamaya revisando planos técnicos en obra en la Región de Coquimbo" loading="lazy" decoding="async">
+          <figcaption>Supervisión de ingeniería en terreno: planos, estructura y ejecución controlada.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section section--band" aria-labelledby="obras-title">
+    <section class="section section--band" id="obras" aria-labelledby="obras-title">
       <div class="container">
         <span class="section__eyebrow">Obras reales</span>
         <h2 class="section__title" id="obras-title">Evidencia de obra en la IV Región</h2>
@@ -616,7 +634,7 @@
     </section>
 
     <section class="section" id="preguntas" aria-labelledby="faq-title">
-      <div class="container">
+      <div class="container container--narrow">
         <span class="section__eyebrow">FAQ</span>
         <h2 class="section__title" id="faq-title">Preguntas frecuentes</h2>
         <div class="faq">

@@ -308,18 +308,29 @@
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
         <span class="nav-toggle__bars" aria-hidden="true"></span>
       </button>
-      <nav class="site-nav" id="menu-principal" data-nav-panel aria-label="Servicios">
+      <nav class="site-nav" id="menu-principal" data-nav-panel aria-label="Principal">
         <ul class="site-nav__list">
-          <li><a href="/servicios/construccion-casas/">Casas</a></li>
-          <li><a href="/servicios/ampliaciones/">Ampliaciones</a></li>
-          <li><a href="/servicios/remodelacion-casas/">Remodelación</a></li>
-          <li><a href="/servicios/piscinas/">Piscinas</a></li>
-          <li><a href="/servicios/quinchos/" aria-current="page">Quinchos</a></li>
-          <li><a href="/servicios/techumbres/">Techumbres</a></li>
-          <li><a href="/servicios/banos-cocinas/">Baños y cocinas</a></li>
-          <li><a href="/servicios/radieres-cierres/">Radieres</a></li>
-          <li><a href="/servicios/cobertizos-pergolas/">Cobertizos</a></li>
-          <li><a href="/servicios/reparaciones/">Reparaciones</a></li>
+          <li class="nav-dropdown" data-dropdown>
+            <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="menu-servicios" data-dropdown-toggle>Servicios <svg class="nav-dropdown__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-dropdown__panel" id="menu-servicios">
+              <ul class="nav-dropdown__grid">
+              <li><a href="/servicios/construccion-casas/">Construcción de casas</a></li>
+              <li><a href="/servicios/ampliaciones/">Ampliaciones de casas</a></li>
+              <li><a href="/servicios/remodelacion-casas/">Remodelación de casas</a></li>
+              <li><a href="/servicios/piscinas/">Piscinas</a></li>
+              <li><a href="/servicios/quinchos/" aria-current="page">Quinchos</a></li>
+              <li><a href="/servicios/techumbres/">Techumbres</a></li>
+              <li><a href="/servicios/banos-cocinas/">Baños y cocinas</a></li>
+              <li><a href="/servicios/radieres-cierres/">Radieres y cierres</a></li>
+              <li><a href="/servicios/cobertizos-pergolas/">Cobertizos y pérgolas</a></li>
+              <li><a href="/servicios/reparaciones/">Reparaciones y obras menores</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="/#comparador">Precios m²</a></li>
+          <li><a href="/#cobertura">Cobertura</a></li>
+          <li><a href="/#obras">Obras</a></li>
+          <li><a href="/#preguntas">FAQ</a></li>
         </ul>
       </nav>
       <a class="btn btn--primary header-cta" id="cta-wa-header" data-track="whatsapp" href="https://wa.me/56985704352" data-whatsapp data-wa-service="quinchos">WhatsApp</a>
@@ -346,9 +357,9 @@
             <p class="hero__lead">Proyectos Tamaya construye quinchos y terrazas techadas para particulares en La Serena, Coquimbo, Ovalle y toda la Región de Coquimbo. Estructura estable al viento, cubierta pensada para UV y fogón con evacuación de humo bien resuelta.</p>
             <p class="hero__meta">Desde <strong>$250.000 CLP/m²</strong> · Última actualización: Diciembre 2026</p>
             <div class="btn-group">
-              <a class="btn btn--primary" id="cta-wa-hero" data-track="whatsapp" href="https://wa.me/56985704352" data-whatsapp="Hola, quiero cotizar un quincho con Ingeniería y Construcción Tamaya en la IV Región.">Cotizar quincho por WhatsApp</a>
+              <a class="btn btn--primary btn--lg" id="cta-wa-hero" data-track="whatsapp" href="https://wa.me/56985704352" data-whatsapp="Hola, quiero cotizar un quincho con Ingeniería y Construcción Tamaya en la IV Región.">Cotizar quincho por WhatsApp</a>
               <a class="btn btn--ghost dni-phone" id="cta-call-hero" data-track="call" data-tel href="tel:+56985704352">Llamar ahora</a>
-              <a class="btn btn--ghost" href="#comparador">Ver valor por m²</a>
+              <a class="btn btn--link" href="#comparador">Ver valor por m²</a>
             </div>
           </div>
           <div class="hero-form">
@@ -370,7 +381,7 @@
                 <textarea id="desc-qui" name="descripcion" required maxlength="500" placeholder="Ej.: quincho 30 m² semicerrado en patio de Ovalle"></textarea>
               </div>
               <p class="form-error" data-form-error hidden></p>
-              <button class="btn btn--primary btn--block" type="submit">Enviar por WhatsApp</button>
+              <button class="btn btn--dark btn--block" type="submit">Enviar por WhatsApp</button>
             </form>
           </div>
         </div>
@@ -379,7 +390,7 @@
 
     <div class="container">
       <aside class="tldr" aria-label="Resumen">
-        <p class="tldr__label">TL;DR</p>
+        <p class="tldr__label">Resumen rápido</p>
         <p>Ingeniería y Construcción Tamaya construye quinchos para particulares en la Región de Coquimbo — Elqui, Limarí y Choapa — desde $250.000 CLP/m² en estructura y cubierta base, con anclajes al viento, protección UV/salinidad y fogón dimensionado para uso familiar sin humo molesto hacia la casa.</p>
       </aside>
     </div>
@@ -433,7 +444,8 @@
           </div>
           <div class="tab-panel" style="border-top:1px solid var(--color-border);">
             <h3>Tabla comparativa de materiales para quinchos</h3>
-            <div class="materials-table-wrap">
+            <p class="materials-hint" aria-hidden="true">Desliza horizontalmente para ver la tabla completa →</p>
+            <div class="materials-table-wrap" role="region" aria-label="Tabla comparativa de materiales" tabindex="0">
               <table class="materials-table">
                 <thead>
                   <tr>
@@ -520,7 +532,7 @@
       </div>
     </section>
 
-    <section class="section section--steel" aria-labelledby="cobertura-title">
+    <section class="section section--band" aria-labelledby="cobertura-title">
       <div class="container">
         <h2 class="section__title" id="cobertura-title">Quinchos en Elqui, Limarí y Choapa</h2>
         <p class="section__lead">Ingeniería y Construcción Tamaya levanta quinchos en La Serena, Coquimbo, Ovalle, Vicuña, Illapel, Salamanca y Los Vilos.</p>
@@ -531,14 +543,13 @@
           <li><strong>Choapa:</strong> Illapel, Salamanca, Los Vilos — anclajes y salinidad</li>
           <li><strong>Trámites:</strong> orientación DOM según m² techados y adosamiento</li>
         </ul>
-          <div class="map-embed" data-map>
-            <div class="map-embed__poster">
-              <p class="map-embed__title">Zona de cobertura: Región de Coquimbo</p>
-              <p class="map-embed__text">Base en La Serena. Atendemos Elqui, Limarí y Choapa.</p>
-              <button class="btn btn--primary" type="button" id="cta-map-load" data-map-load data-track="map_load">Ver mapa en Google Maps</button>
-              <a class="map-embed__link" href="https://www.google.com/maps/search/?api=1&query=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
-            </div>
-          </div>
+          <figure class="map-card">
+            <iframe src="https://www.google.com/maps?q=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile&amp;ll=-30.35%2C-71.15&amp;z=8&amp;output=embed" title="Mapa de cobertura de Proyectos Tamaya en la Región de Coquimbo: La Serena, Coquimbo y Ovalle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <figcaption class="map-card__bar">
+              <p class="map-card__base"><strong>Base en La Serena</strong> · Cobertura Elqui, Limarí y Choapa</p>
+              <a class="map-card__link" href="https://www.google.com/maps/search/?api=1&amp;query=La+Serena%2C+Regi%C3%B3n+de+Coquimbo%2C+Chile" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

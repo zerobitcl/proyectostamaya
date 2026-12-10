@@ -38,8 +38,7 @@
   var TRACK_EVENTS = {
     call: "click_call",
     whatsapp: "click_whatsapp",
-    estimator_whatsapp: "click_whatsapp",
-    map_load: "load_map"
+    estimator_whatsapp: "click_whatsapp"
   };
 
   function initTracking() {
@@ -62,21 +61,64 @@
     });
   }
 
-  /* ---------- Mapa Google bajo demanda (0 requests de terceros hasta el click) ---------- */
-  function initMaps() {
-    qsa("[data-map]").forEach(function (box) {
-      var btn = qs("[data-map-load]", box);
-      if (!btn || !cfg.map || !cfg.map.embedUrl) return;
+  /* ---------- Dropdown "Servicios" ---------- */
+  function initDropdowns() {
+    /* El mapa ya no necesita JS: el iframe usa loading="lazy" nativo */
+    var hoverMq = window.matchMedia ? window.matchMedia("(min-width: 900px) and (hover: hover)") : null;
+
+    qsa("[data-dropdown]").forEach(function (dd) {
+      var btn = qs("[data-dropdown-toggle]", dd);
+      if (!btn) return;
+      var closeTimer = null;
+      var openedByHover = false;
+
+      function set(open) {
+        dd.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
       btn.addEventListener("click", function () {
-        var frame = document.createElement("iframe");
-        frame.src = cfg.map.embedUrl;
-        frame.title = "Mapa de cobertura de Proyectos Tamaya en la Región de Coquimbo";
-        frame.loading = "lazy";
-        frame.referrerPolicy = "no-referrer-when-downgrade";
-        frame.setAttribute("allowfullscreen", "");
-        box.appendChild(frame);
-        var poster = qs(".map-embed__poster", box);
-        if (poster) poster.hidden = true;
+        /* En desktop con mouse el hover ya lo abrió: el click no debe cerrarlo de inmediato */
+        if (openedByHover) {
+          openedByHover = false;
+          return;
+        }
+        set(!dd.classList.contains("is-open"));
+      });
+
+      dd.addEventListener("mouseenter", function () {
+        if (!hoverMq || !hoverMq.matches) return;
+        clearTimeout(closeTimer);
+        if (!dd.classList.contains("is-open")) {
+          openedByHover = true;
+          set(true);
+        }
+      });
+
+      dd.addEventListener("mouseleave", function () {
+        if (!hoverMq || !hoverMq.matches) return;
+        /* Pequeña tolerancia para no cerrar si el cursor roza el borde del panel */
+        closeTimer = setTimeout(function () {
+          openedByHover = false;
+          set(false);
+        }, 120);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!dd.contains(e.target)) set(false);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dd.classList.contains("is-open")) {
+          set(false);
+          btn.focus();
+        }
+      });
+
+      qsa("a", dd).forEach(function (a) {
+        a.addEventListener("click", function () {
+          set(false);
+        });
       });
     });
   }
@@ -364,7 +406,7 @@
     initEstimators();
     initWhatsAppLinks();
     initTelLinks();
-    initMaps();
+    initDropdowns();
     initTracking();
     initForms();
     setYear();
